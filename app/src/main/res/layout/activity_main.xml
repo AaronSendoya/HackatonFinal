@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app_gradient"
+    tools:context=".ui.MainActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@android:color/transparent"
+        android:title="MotionRemote"
+        android:titleTextColor="@color/sp_on_bg"
+        app:navigationIconTint="@color/sp_on_bg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:titleCentered="true" />
+
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/topAppBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/panel"
+        app:layout_constraintHeight_percent="0.50" />
+
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:background="@drawable/bg_panel_surface"
+        app:layout_constraintTop_toBottomOf="@id/fragmentContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="4dp">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@mipmap/ic_launcher_round"
+                android:contentDescription="Cover"
+                android:scaleType="centerCrop"
+                android:background="@drawable/btn_outline_round" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:id="@+id/txtNowPlayingTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Now Playing"
+                    android:textStyle="bold"
+                    android:textColor="@color/sp_on_surface" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/nowPlayingProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="6dp"
+                    app:trackThickness="6dp"
+                    app:trackColor="@color/sp_outline"
+                    app:indicatorColor="@color/sp_primary"
+                    android:progress="50" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gestos: ON"
+                android:textColor="@color/sp_white_70"
+                app:chipBackgroundColor="@color/sp_surface_variant"
+                app:chipStrokeColor="@color/sp_outline"
+                app:chipStrokeWidth="1dp"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:background="@color/sp_outline" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Estado: Paused"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textColor="@color/sp_on_surface" />
+
+        <TextView
+            android:id="@+id/txtLastEvent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Último evento: -"
+            android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            android:textColor="@color/sp_on_surface_dim" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:textColor="@color/sp_on_bg"
+                android:text="Play"
+                android:textStyle="bold"
+                app:backgroundTint="@color/sp_primary"
+                app:rippleColor="@color/sp_primary_on"
+                app:cornerRadius="28dp"
+                app:icon="@android:drawable/ic_media_play"
+                app:iconTint="@color/sp_on_bg"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp" />
+
+            <Space
+                android:layout_width="16dp"
+                android:layout_height="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNext"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:textColor="@color/sp_on_surface"
+                android:text="Siguiente"
+                app:backgroundTint="@color/sp_surface_variant"
+                app:strokeColor="@color/sp_outline"
+                app:strokeWidth="1dp"
+                app:rippleColor="@color/sp_outline"
+                app:cornerRadius="28dp"
+                app:icon="@android:drawable/ic_media_next"
+                app:iconTint="@color/sp_on_surface"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Prev"
+                android:textColor="@color/sp_on_surface"
+                app:backgroundTint="@color/sp_surface_variant"
+                app:icon="@android:drawable/ic_media_previous"
+                app:iconTint="@color/sp_on_surface"
+                app:cornerRadius="22dp" />
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Aleatorio"
+                android:textColor="@color/sp_on_surface"
+                app:backgroundTint="@color/sp_surface_variant"
+                app:icon="@android:drawable/ic_menu_sort_by_size"
+                app:iconTint="@color/sp_on_surface"
+                app:cornerRadius="22dp" />
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Fav"
+                android:textColor="@color/sp_on_surface"
+                app:backgroundTint="@color/sp_surface_variant"
+                app:icon="@android:drawable/btn_star_big_on"
+                app:iconTint="@color/sp_on_surface"
+                app:cornerRadius="22dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
