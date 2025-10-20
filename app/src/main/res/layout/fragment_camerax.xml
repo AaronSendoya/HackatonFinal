@@ -40,6 +40,7 @@
             android:gravity="top|start">
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chipLens"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Cámara frontal"
@@ -52,6 +53,7 @@
                 android:layout_height="0dp" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chipDetection"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Detección: ON"
@@ -60,6 +62,37 @@
                 app:chipStrokeWidth="1dp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <!-- Controles flotantes -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Apagar"
+            android:textColor="@color/sp_on_bg"
+            app:backgroundTint="@color/sp_primary"
+            app:cornerRadius="20dp" />
+
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="0dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSwitchCamera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cambiar"
+            android:textColor="@color/sp_on_surface"
+            app:backgroundTint="@color/sp_surface_variant"
+            app:cornerRadius="20dp" />
+    </LinearLayout>
 
 </FrameLayout>
 

@@ -28,6 +28,12 @@ import java.util.concurrent.Executors;
 public class CameraXFragment extends Fragment {
     private FragmentCameraxBinding binding;
     private ExecutorService analysisExecutor;
+    private ProcessCameraProvider cameraProvider;
+    private Preview preview;
+    private ImageAnalysis analysis;
+    private HandGestureAnalyzer analyzer;
+    private int currentLensFacing = CameraSelector.LENS_FACING_FRONT;
+    private boolean cameraActive = true;
 
     @Nullable
     @Override
@@ -40,18 +46,40 @@ public class CameraXFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         analysisExecutor = Executors.newSingleThreadExecutor(r -> new Thread(r, "CameraAnalysis"));
+
+        binding.btnToggleCamera.setOnClickListener(v -> {
+            if (cameraActive) {
+                stopCamera();
+            } else {
+                cameraActive = true;
+                startCamera();
+            }
+        });
+
+        binding.btnSwitchCamera.setOnClickListener(v -> {
+            currentLensFacing = (currentLensFacing == CameraSelector.LENS_FACING_FRONT)
+                    ? CameraSelector.LENS_FACING_BACK
+                    : CameraSelector.LENS_FACING_FRONT;
+            updateLensChip();
+            if (cameraActive) {
+                rebindUseCases();
+            }
+        });
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        startCamera();
+        if (cameraActive) startCamera();
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        // CameraX se re-liga automáticamente en onResume por lifecycleOwner
+        // Liberar cámara cuando el fragmento no está visible
+        if (cameraProvider != null) {
+            cameraProvider.unbindAll();
+        }
     }
 
     private void startCamera() {
@@ -59,7 +87,7 @@ public class CameraXFragment extends Fragment {
         ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(context);
         cameraProviderFuture.addListener(() -> {
             try {
-                ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
+                cameraProvider = cameraProviderFuture.get();
                 bindUseCases(cameraProvider);
             } catch (ExecutionException | InterruptedException e) {
                 Log.e("CameraXFragment", "Error obteniendo CameraProvider", e);
@@ -69,20 +97,52 @@ public class CameraXFragment extends Fragment {
 
     private void bindUseCases(@NonNull ProcessCameraProvider cameraProvider) {
         cameraProvider.unbindAll();
-
-        Preview preview = new Preview.Builder().build();
+        preview = new Preview.Builder().build();
         preview.setSurfaceProvider(binding.previewView.getSurfaceProvider());
 
-        ImageAnalysis analysis = new ImageAnalysis.Builder()
+        analysis = new ImageAnalysis.Builder()
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build();
-        analysis.setAnalyzer(analysisExecutor, new HandGestureAnalyzer(requireContext()));
+        analyzer = new HandGestureAnalyzer(requireContext());
+        analysis.setAnalyzer(analysisExecutor, analyzer);
 
         CameraSelector cameraSelector = new CameraSelector.Builder()
-                .requireLensFacing(CameraSelector.LENS_FACING_FRONT)
+                .requireLensFacing(currentLensFacing)
                 .build();
 
         cameraProvider.bindToLifecycle((LifecycleOwner) this, cameraSelector, preview, analysis);
+        cameraActive = true;
+        updateUiForCameraState();
+        updateLensChip();
+    }
+
+    private void rebindUseCases() {
+        if (cameraProvider == null) return;
+        try {
+            bindUseCases(cameraProvider);
+        } catch (Exception e) {
+            Log.e("CameraXFragment", "Error re-enlazando use cases", e);
+        }
+    }
+
+    private void stopCamera() {
+        if (cameraProvider != null) {
+            cameraProvider.unbindAll();
+        }
+        cameraActive = false;
+        updateUiForCameraState();
+    }
+
+    private void updateUiForCameraState() {
+        if (binding == null) return;
+        binding.btnToggleCamera.setText(cameraActive ? "Apagar" : "Encender");
+        binding.chipDetection.setText(cameraActive ? "Detección: ON" : "Detección: OFF");
+    }
+
+    private void updateLensChip() {
+        if (binding == null) return;
+        String txt = (currentLensFacing == CameraSelector.LENS_FACING_FRONT) ? "Cámara frontal" : "Cámara trasera";
+        binding.chipLens.setText(txt);
     }
 }
 
